@@ -9,7 +9,9 @@ from md_report_checker.rules import Issue
 
 
 def _issue() -> Issue:
-    return Issue(file="docs/a.md", line=12, rule="empty-link", message="空链接：链接目标为空")
+    return Issue(
+        file="docs/a.md", line=12, rule="empty-link", message="空链接：链接目标为空"
+    )
 
 
 def test_format_text_contains_all_fields() -> None:

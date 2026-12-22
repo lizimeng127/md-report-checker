@@ -14,7 +14,9 @@ def _write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def test_clean_file_returns_0(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_clean_file_returns_0(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     file = tmp_path / "clean.md"
     _write(file, "# Title\n\n正文。\n")
     assert main(["check", str(file)]) == 0
@@ -28,7 +30,9 @@ def test_issues_return_1(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> 
     assert "[empty-link]" in capsys.readouterr().out
 
 
-def test_missing_path_returns_2(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_missing_path_returns_2(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     assert main(["check", str(tmp_path / "not-exist.md")]) == 2
     assert "错误" in capsys.readouterr().err
 
@@ -59,7 +63,9 @@ def test_json_output_fields(tmp_path: Path, capsys: pytest.CaptureFixture[str]) 
     assert data[0]["rule"] == "empty-link"
 
 
-def test_threshold_configurable(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_threshold_configurable(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     file = tmp_path / "long.md"
     _write(file, "# T\n\n" + "长" * 600 + "\n")
     assert main(["check", str(file)]) == 1

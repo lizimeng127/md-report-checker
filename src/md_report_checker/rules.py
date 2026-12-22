@@ -221,6 +221,8 @@ def check_document(
     issues.extend(check_broken_links(text, path, blocked_lines))
     issues.extend(check_missing_h1(text, path, blocked_lines))
     issues.extend(check_duplicate_headings(text, path, blocked_lines))
-    issues.extend(check_long_paragraphs(text, path, max_paragraph_length, blocked_lines))
+    issues.extend(
+        check_long_paragraphs(text, path, max_paragraph_length, blocked_lines)
+    )
     issues.sort(key=lambda item: (item.line, item.rule))
     return issues

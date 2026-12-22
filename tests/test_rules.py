@@ -60,18 +60,12 @@ def test_long_paragraph_detected_and_configurable(tmp_path: Path) -> None:
 
 def test_fenced_code_block_not_false_positive(tmp_path: Path) -> None:
     path = tmp_path / "code.md"
-    content = (
-        "# Title\n\n"
-        "```markdown\n"
-        "[]()\n"
-        "## Title\n"
-        + "长" * 600
-        + "\n```\n"
-    )
+    content = "# Title\n\n```markdown\n[]()\n## Title\n" + "长" * 600 + "\n```\n"
     path.write_text(content, encoding="utf-8")
     issues = check_document(content, str(path))
     assert not [
-        i for i in issues
+        i
+        for i in issues
         if i.rule in {"empty-link", "duplicate-heading", "long-paragraph"}
     ]
 

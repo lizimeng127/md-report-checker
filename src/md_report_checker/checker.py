@@ -18,7 +18,9 @@ def collect_markdown_files(path: Path) -> list[Path]:
         return [path]
 
     if path.is_dir():
-        return sorted(p for p in path.rglob("*") if p.is_file() and p.suffix.lower() == ".md")
+        return sorted(
+            p for p in path.rglob("*") if p.is_file() and p.suffix.lower() == ".md"
+        )
 
     raise ValueError(f"不支持的路径类型：{path}")
 
